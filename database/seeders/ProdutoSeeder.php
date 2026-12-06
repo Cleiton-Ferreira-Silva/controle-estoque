@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Produto;
 use Illuminate\Database\Seeder;
 
 class ProdutoSeeder extends Seeder
@@ -12,6 +12,6 @@ class ProdutoSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Produto::factory()->count(50)->create();
     }
 }
