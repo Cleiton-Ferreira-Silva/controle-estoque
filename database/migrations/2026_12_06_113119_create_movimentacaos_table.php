@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('movimentacaos', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('produto_id')->constrained()->restrictOnDelete();
+            $table->string('tipo');
+            $table->unsignedInteger('quantidade');
+            $table->date('data');
+            $table->text('observacao')->nullable();
             $table->timestamps();
+
+            $table->index('produto_id', 'data');
         });
     }
 

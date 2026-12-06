@@ -8,15 +8,16 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable('produto', 'tipo', 'quantidade', 'data', 'observação')]
+#[Fillable('produto_id', 'tipo', 'quantidade', 'data', 'observação')]
 class Movimentacao extends Model
 {
     /** @use HasFactory<\Database\Factories\MovimentacaoFactory> */
     use HasFactory;
 
-    protected $castas = [
-        'produto' => Produto::class,
-        'tipo' => TipoMovimentacao::class
+    protected $casts = [
+        'tipo' => TipoMovimentacao::class,
+        'quantidade' => 'intenger',
+        'data' => 'date'
     ];
 
     public function produto(): BelongsTo

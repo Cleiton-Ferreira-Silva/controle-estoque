@@ -6,8 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Override;
 
-#[Fillable('nome','sku','preco','estoque_minimo')]
+#[Fillable('nome','sku','preco','estoque_minimo', 'movimentacao_id')]
 class Produto extends Model
 {
     /** @use HasFactory<\Database\Factories\ProdutoFactory> */

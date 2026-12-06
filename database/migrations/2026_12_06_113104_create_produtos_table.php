@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('produtos', function (Blueprint $table) {
             $table->id();
+            $table->string('nome', 120);
+            $table->string('sku', 255);
+            $table->decimal('preco', 10, 2);
+            $table->integer('estoque_minimo');
+            $table->foreignId('movimentacao_id')->constrained();
             $table->timestamps();
         });
     }
